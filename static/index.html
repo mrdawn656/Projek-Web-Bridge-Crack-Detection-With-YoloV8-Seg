@@ -1,0 +1,179 @@
+<!-- Filename: static/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bridge Crack Detector</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+  <header class="top-header">
+  <h1>Bridge Crack Detector</h1>
+</header>
+
+  <div class="container">
+    <header>
+      <p>
+        <strong>Upload image or use camera — model will segment crack and estimate length.</strong><br>
+      </p>
+    </header>
+
+  <!-- MODEL & APRILTAG COLLAPSIBLE INFO -->
+<div class="collapsible">
+  <div class="collapsible-header">
+    <span>ℹ️ Important: Web Information</span>
+    <span class="arrow">▼</span>
+  </div>
+
+  <div class="collapsible-content">
+    <div class="info-box-apriltag">
+      <p class="text-justify">
+        This web application uses the <strong>YOLOv8m-seg</strong> model.  
+        The model is designed to perform <strong>crack segmentation</strong>, providing accurate detection of crack regions and length in the image.  
+        <br><br>
+        Use the <strong>conf</strong> slider to adjust how strict the model is.<br>
+        Higher = fewer detections, lower = more detections.<br><br>
+        To calculate the <strong>crack length</strong>, the image must contain an  
+        <strong>AprilTag</strong> (ID 0, size 4 cm).  
+        If the AprilTag is missing, the output will only include  
+        <strong>crack segmentation</strong> without length estimation.
+      </p>
+         <a href="https://drive.google.com/file/d/1WAj-esVy2V-yKyj8TRL0H4IuYgrcQ8FD/view?usp=sharing"
+         target="_blank"
+         class="apriltag-link">
+         Download AprilTag here
+      </a>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+    <main class="main-content">
+
+      <!-- ====================== DROPZONE ====================== -->
+      <div class="upload-section" id="dropzone" title="Drag & drop or click to browse">
+          <div class="upload-icon">📸</div>
+
+          <p>
+            Drag & Drop images here or
+            <label for="fileInput" class="linklike">browse</label>
+          </p>
+
+          <input id="fileInput" type="file" accept="image/*" multiple />
+      </div>
+
+      <!-- ====================== THUMBNAILS OUTSIDE ====================== -->
+      <div id="thumbsContainer"
+          style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;"></div>
+
+
+      <!-- ====================== BUTTONS OUTSIDE DROPZONE ====================== -->
+      <div class="upload-buttons"
+          style="margin-top: 16px; display:flex; justify-content:center; gap:16px; margin-bottom: 32px !important;">
+          <button id="btnPredictSingle" class="btn" disabled>Run Single</button>
+          <button id="btnPredictBatch" class="btn" disabled>Run Batch</button>
+          <button id="openCamBtn" class="btn">Open Camera</button>
+      </div>
+
+      <!-- WRAPPER supaya jarak dijamin muncul -->
+      <div class="threshold-wrapper">
+          <div class="threshold-mini">
+              <label for="thresholdInput">conf</label>
+              <input type="range" id="thresholdInput" min="0" max="1" step="0.01" value="0.5">
+              <span id="thresholdValue">0.5</span>
+              <button id="btnUpdateThreshold" class="btn-mini">Update</button>
+          </div>
+      </div>
+
+      <!-- ====================== PREVIEW SECTION ====================== -->
+      <section class="preview-section" id="previewSection" style="display:block;">
+          <div class="image-container">
+              <div class="image-box">
+                  <h3>Input</h3>
+                  <img id="inputPreview" alt="input preview" />
+              </div>
+
+              <div class="image-box">
+                  <h3>Output</h3>
+                  <img id="singleResult" alt="result preview" />
+                  <div id="resultInfo" style="margin-top:12px;"></div>
+              </div>
+          </div>
+      </section>
+
+      <!-- ====================== CAMERA ====================== -->
+      <section class="camera-section" id="cameraSection" style="display:none;">
+          <div class="camera-header">
+              <h3>Camera</h3>
+              <button id="closeCamBtn" class="btn-close" title="Close camera">×</button>
+          </div>
+
+          <div class="camera-container">
+              <video id="cameraStream" autoplay playsinline></video>
+              <canvas id="cameraCanvas"></canvas>
+
+              <div class="camera-overlay">
+                  <div class="focus-frame"></div>
+                  <div class="camera-hint">
+                      Align the crack and AprilTag inside the frame, then capture.
+                  </div>
+              </div>
+          </div>
+
+          <div class="camera-controls">
+              <button id="captureBtn" class="btn">Capture & Predict</button>
+              <button id="stopCamBtn" class="btn">Stop Camera</button>
+          </div>
+
+          <div id="cameraInfo" class="camera-info" style="display:none;"></div>
+      </section>
+
+      <!-- ====================== LOADING ====================== -->
+      <div class="loading" id="loadingBlock" style="display:none;">
+          <div class="spinner"></div>
+          <div id="loadingText">Processing...</div>
+      </div>
+
+      <!-- ====================== RESULTS ====================== -->
+      <div class="results" id="resultsBlock" style="display:none;">
+          <h3>Detection Results</h3>
+          <div id="resultItems"></div>
+      </div>
+
+      <!-- ====================== STATS ====================== -->
+      <div class="stats" id="statsBlock" style="display:none;">
+          <div class="stat-card">
+              <h4>Total length (cm)</h4>
+              <div class="value" id="statCM">0</div>
+          </div>
+
+          <div class="stat-card">
+              <h4>Total length (m)</h4>
+              <div class="value" id="statM">0</div>
+          </div>
+      </div>
+
+      
+    </main>
+  </div>
+
+  <script src="/static/script.js"></script>
+  <div id="toast" class="toast">Foto berhasil di-capture!</div>
+
+  <footer class="app-footer">
+  <h3>Bridge Crack Detector</h3>
+  <p>A lightweight web-based tool for detecting and measuring bridge cracks.</p>
+  <p>Made for fast field inspection.</p>
+  <p style="margin-top:10px; font-size:13px; opacity:.8;">
+    © 2025 All Rights Reserved
+  </p>
+</footer>
+
+  
+</body>
+</html>

@@ -1,0 +1,932 @@
+/* ---------------------------
+   ORIGINAL CSS (friend's) +
+   small additions at bottom
+   --------------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        linear-gradient(rgba(245, 245, 245, 0.8), rgba(245, 245, 245, 0.8)),
+        url('bg.jpg') center;
+    min-height: 100vh;
+    padding: 20px;
+    background-repeat: repeat;
+    padding-top: 80px; /* beri ruang setara tinggi header */
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    
+}
+
+
+/* HEADER BAR — solid kotak, tidak transparan */
+.top-header {
+  width: 100%;
+  background-color: #6b4226; /* coklat */
+  padding: 18px 20px;
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  background-blend-mode: normal !important;
+
+  border-radius: 0; /* pastikan tidak rounded */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+.top-header h1 {
+  margin: 0;
+  font-size: 22px;
+  color: #fff;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .container,
+  body {
+    padding-top: 40px !important; /* header lebih tebal di mobile */
+  }
+
+  .top-header h1 {
+    font-size: 18px; /* biar pas di layar kecil */
+  }
+}
+
+
+header {
+    text-align: center;
+    color: #5d4037;
+    margin-bottom: 30px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(93, 64, 55, 0.1);
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: #3e2723;
+}
+
+header p {
+    font-size: 1.1em;
+    color: #6d4c41;
+}
+
+.main-content {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(93, 64, 55, 0.15);
+}
+
+.upload-section {
+    border: 3px dashed #8d6e63;
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: #fafafa;
+}
+
+.upload-section:hover {
+    border-color: #5d4037;
+    background: #f5f5f5;
+}
+
+.upload-section.dragover {
+    background: #efebe9;
+    border-color: #5d4037;
+}
+
+.upload-icon {
+    font-size: 4em;
+    margin-bottom: 20px;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.btn {
+    background: linear-gradient(135deg, #6d4c41 0%, #5d4037 100%);
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px;
+    box-shadow: 0 4px 15px rgba(93, 64, 55, 0.3);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(93, 64, 55, 0.4);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.preview-section {
+    display: none;
+    margin-top: 30px;
+}
+
+.image-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.image-box {
+    border: 2px solid #d7ccc8;
+    border-radius: 10px;
+    padding: 15px;
+    background: #fafafa;
+}
+
+.image-box h3 {
+    color: #5d4037;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.image-box img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    display: none;
+}
+
+.spinner {
+    border: 4px solid #efebe9;
+    border-top: 4px solid #6d4c41;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.results {
+    background: #efebe9;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+    display: none;
+}
+
+.results h3 {
+    color: #3e2723;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+.result-item {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border-left: 4px solid #8d6e63;
+}
+
+.severity {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.severity.low {
+    background: #c8e6c9;
+    color: #2e7d32;
+}
+
+.severity.medium {
+    background: #fff9c4;
+    color: #f57f17;
+}
+
+.severity.high {
+    background: #ffcdd2;
+    color: #c62828;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(93, 64, 55, 0.1);
+    border-top: 3px solid #8d6e63;
+}
+
+.stat-card h4 {
+    color: #6d4c41;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-card .value {
+    font-size: 2em;
+    font-weight: bold;
+    color: #5d4037;
+}
+
+@media (max-width: 768px) {
+    .image-container {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 1.8em;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .upload-section {
+        padding: 30px 20px;
+    }
+}
+
+/* Camera Section Styles */
+.camera-section {
+    display: none;
+    margin-bottom: 30px;
+}
+
+.camera-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 15px;
+    background: #efebe9;
+    border-radius: 10px;
+}
+
+.camera-header h3 {
+    color: #5d4037;
+    margin: 0;
+}
+
+.btn-close {
+    background: #d32f2f;
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.btn-close:hover {
+    background: #b71c1c;
+    transform: scale(1.1);
+}
+
+.camera-container {
+    position: relative;
+    background: #000;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+#cameraStream {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 500px;
+    object-fit: cover;
+}
+
+#cameraCanvas {
+    display: none;
+}
+
+.camera-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.focus-frame {
+    width: 80%;
+    height: 60%;
+    border: 3px dashed rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.02);
+    }
+}
+
+.camera-hint {
+    position: absolute;
+    bottom: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 0.9em;
+}
+
+.camera-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.camera-controls .btn {
+    flex: 1;
+    min-width: 150px;
+}
+
+.camera-info {
+    text-align: center;
+    margin-top: 15px;
+    padding: 10px;
+    background: #c8e6c9;
+    border-radius: 8px;
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+.camera-info.error {
+    background: #ffcdd2;
+    color: #c62828;
+}
+
+@media (max-width: 768px) {
+    .camera-controls .btn {
+        min-width: 120px;
+        font-size: 0.9em;
+        padding: 10px 15px;
+    }
+
+    .focus-frame {
+        width: 90%;
+        height: 70%;
+    }
+
+    .camera-hint {
+        font-size: 0.8em;
+        padding: 8px 15px;
+    }
+}
+
+/* ========== small additions for UI behavior ========== */
+
+.thumb {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+/* show preview area */
+.preview-section { display: block; }
+
+/* show results area when content present */
+.results.show { display: block; }
+
+/* small spacing */
+#resultInfo { margin-top: 8px; font-weight: 600; color: #3e2723; }
+
+/* camera canvas hidden by default but available for capture */
+#cameraCanvas { display:none; }
+
+/* ===========================
+   RESPONSIVE + UX ENHANCEMENTS
+   (overrides and additions)
+   =========================== */
+
+/* General container padding on small screens */
+@media (max-width: 1024px) {
+    body {
+        padding: 16px;
+    }
+    .container {
+        padding: 0 12px;
+    }
+}
+
+/* Tweak upload-section for better mobile performance and readability */
+.upload-section {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    min-height: 140px; /* better touch target */
+}
+
+/* Slightly smaller icon on narrow screens */
+@media (max-width: 768px) {
+    .upload-icon {
+        font-size: 3.2em;
+    }
+    .upload-section p {
+        font-size: 0.95em;
+        line-height: 1.3;
+    }
+    .linklike {
+        color: #5d4037;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+}
+
+/* Buttons: make more tappable on mobile and optionally full-width */
+.btn {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 480px) {
+    .btn {
+        display: block;
+        width: 100%;
+        padding: 14px 18px;
+        font-size: 1.05em;
+        margin: 8px 0;
+        border-radius: 12px;
+    }
+    .upload-buttons {
+        padding: 0 8px;
+    }
+}
+
+/* Thumbnails container styling helper (keeps thumbnails tidy on mobile) */
+#thumbsContainer {
+    max-width: 100%;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+/* Ensure thumb images don't overflow and are clear */
+#thumbsContainer .thumb-wrapper {
+    width: calc(50% - 8px);
+    max-width: calc(50% - 8px);
+}
+@media (max-width: 480px) {
+    #thumbsContainer .thumb-wrapper {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* Image container: keep grid on larger screens, stacked on small ones */
+@media (max-width: 900px) {
+    .image-container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .image-box {
+        padding: 12px;
+    }
+    .image-box img {
+        max-height: 420px;
+        object-fit: contain;
+    }
+}
+
+/* On very small devices, cap image heights and use scroll where needed */
+@media (max-width: 420px) {
+    .image-box img {
+        max-height: 320px;
+    }
+    .image-box h3 {
+        font-size: 1em;
+    }
+}
+
+/* Preview & results area scrollable if content large (prevents overflow) */
+.results, .preview-section {
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Provide a visible focus state for keyboard users on interactive elements */
+.btn:focus, .btn-close:focus, .linklike:focus, input[type="file"]:focus {
+    outline: 3px solid rgba(93, 64, 55, 0.15);
+    outline-offset: 3px;
+}
+
+/* Camera area responsiveness */
+.camera-container {
+    max-height: 60vh; /* limit visual height */
+}
+@media (max-width: 768px) {
+    #cameraStream {
+        max-height: 50vh;
+    }
+    .camera-container {
+        border-radius: 10px;
+    }
+}
+
+/* Make focus-frame more forgiving on narrower viewports (avoid cropping) */
+@media (max-width: 480px) {
+    .focus-frame {
+        width: 92%;
+        height: 56%;
+        border-width: 2px;
+    }
+    .camera-hint {
+        bottom: 12px;
+        font-size: 0.78em;
+        padding: 6px 12px;
+    }
+}
+
+/* Camera controls stack vertically on small screens */
+@media (max-width: 600px) {
+    .camera-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .camera-controls .btn {
+        min-width: unset;
+        width: 100%;
+        margin: 6px 0;
+    }
+}
+
+/* Stats cards shrink gracefully and keep values readable */
+@media (max-width: 768px) {
+    .stat-card .value {
+        font-size: 1.6em;
+    }
+    .stat-card {
+        padding: 16px;
+    }
+}
+
+/* Results items: make touch-friendly spacing */
+.result-item {
+    padding: 12px;
+    margin: 8px 0;
+}
+.result-item .severity {
+    margin-top: 8px;
+}
+
+/* Provide a compact header variant for very small screens */
+@media (max-width: 420px) {
+    header {
+        padding: 18px 14px;
+        border-radius: 10px;
+    }
+    header h1 {
+        font-size: 1.4em;
+    }
+    header p {
+        font-size: 0.95em;
+    }
+}
+
+/* Accessibility: allow text to wrap nicely in small containers */
+.image-box img, .camera-hint, .result-item, .stat-card h4 {
+    word-wrap: break-word;
+}
+
+/* Improve contrast on small text to remain legible */
+@media (max-width: 480px) {
+    header p, .camera-hint, .result-item, .upload-section p {
+        color: #4b2f2a;
+    }
+}
+
+/* Keep layout stable when keyboard is opened on mobile (input / file) */
+@media (max-width: 768px) {
+    html, body {
+        height: 100%;
+        overscroll-behavior: contain;
+    }
+}
+
+/* Small helpers: ensure images used as .thumb respect aspect ratio */
+.thumb {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Provide optional compact mode class (can be toggled from JS if needed) */
+.compact .upload-section {
+    padding: 18px;
+}
+.compact header {
+    padding: 18px;
+}
+.compact .btn {
+    padding: 10px 16px;
+    border-radius: 10px;
+}
+
+/* Make sure hidden elements remain accessible to screen readers if needed but visually hidden */
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    border: 0 !important;
+}
+
+/* Final safe overrides to avoid content touching edges on smallest devices */
+@media (max-width: 360px) {
+    .container {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+    .main-content {
+        padding: 14px;
+    }
+    .upload-section {
+        padding: 18px;
+    }
+}
+.camera-hint {
+    color: #fff !important;
+}
+
+#cameraStream {
+  transform: rotateY(0deg) !important;
+}
+
+/* ---------------------------------------------------
+   APRILTAG INFORMATION BOX
+--------------------------------------------------- */
+.info-box-apriltag {
+  background: #eaf4ff;
+  border-left: 4px solid #0a6acb;
+  padding: 14px 16px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  line-height: 1.55;
+  font-size: 0.95rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.info-box-apriltag strong {
+  color: #064b9b;
+}
+
+.apriltag-link {
+  color: #0a6acb;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.apriltag-link:hover {
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+/* Simple fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.text-justify {
+  text-align: justify;
+  text-justify: inter-word;
+  line-height: 1.6;
+  hyphens: auto;
+  overflow-wrap: break-word;
+  font-size: 15px;
+}
+
+/* Judul (klik untuk buka/tutup) */
+.collapsible-header {
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 6px 0;
+}
+
+.arrow {
+  transition: transform .3s ease;
+}
+/* Arrow default: menghadap bawah */
+.arrow {
+  display: inline-block;
+  margin-left: 6px;
+  transition: transform .3s ease;
+}
+
+/* Ketika box terbuka, rotate arrow ke atas */
+.collapsible.open .arrow {
+  transform: rotate(-180deg);
+}
+
+
+/* Sembunyikan isi saat tertutup, tanpa box */
+.collapsible-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .25s ease, opacity .25s ease;
+  opacity: 0;
+}
+
+/* Saat terbuka */
+.collapsible.open .collapsible-content {
+  max-height: 500px; /* cukup besar */
+  opacity: 1;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(0,0,0,0.85);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease;
+  z-index: 3000;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* FOOTER */
+.app-footer {
+  background: #6b3f1f;        /* coklat sama seperti header */
+  color: #f7f2ed;             /* warna teks kontras */
+  text-align: center;
+  padding: 22px 14px;
+  margin-top: 40px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.app-footer h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.app-footer p {
+  margin: 4px 0;
+  font-size: 14px;
+  opacity: 0.9;
+  line-height: 1.4;
+}
+
+.threshold-wrapper {
+    margin-top: 32px !important;    /* <—— gap dijamin muncul */
+    display: flex;
+    justify-content: center;
+}
+
+/* Compact threshold container */
+.threshold-mini {
+    margin: 30px auto 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: #f5f4f3;
+    border: 1px solid #d5d5d5;
+    border-radius: 10px;
+    width: fit-content;
+}
+
+/* small label */
+.threshold-mini label {
+    font-size: 0.8rem;
+    color: #4a3a33;
+}
+
+/* slider */
+.threshold-mini input[type="range"] {
+    width: 120px;
+    height: 4px;
+}
+
+/* number text */
+#thresholdValue {
+    font-size: 0.8rem;
+    width: 32px;
+    text-align: center;
+}
+
+/* small button */
+.btn-mini {
+    background: #5b4033;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    border: none;
+}
+
+/* responsive */
+@media (max-width: 600px) {
+    .threshold-mini {
+        flex-wrap: wrap;
+        width: 95%;
+        justify-content: center;
+    }
+}
+
+/* Default desktop */
+body {
+    padding-top: 80px;
+}
+
+/* Mobile normal (portrait) — header tampak besar, tapi viewport kecil */
+@media (max-width: 600px) and (orientation: portrait) {
+    body {
+        padding-top: 40px !important;
+    }
+}
+
+/* Mobile desktop-mode:
+   Layar kecil tapi orientation = landscape, dan ratio lebar > tinggi */
+@media (max-width: 900px) and (orientation: landscape) {
+    body {
+        padding-top: 80px !important;
+    }
+}
+
