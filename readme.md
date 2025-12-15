@@ -70,7 +70,7 @@ Correct output example:
 ...\\Projek-Web-Bridge-Crack-Detection-With-YoloV8-Seg\\venv\\Scripts\\python.exe
 ```
 
-If it still points to the global Python installation, **do not proceed**.
+If it still points to the global Python installation, follow the instruction below
 
 ---
 
@@ -156,16 +156,6 @@ Open your browser:
   ```
   http://localhost:8000/docs
   ```
-
----
-
-## 📁 Important Notes
-
-- The `venv/` folder is **not included** in the repository
-- YOLO model files (`*.pt`) are **not required to be included** in the repo
-- Make sure the model file is placed in the correct path as referenced in the code
-
----
 
 ## 🧠 Technologies Used
 
